@@ -61,6 +61,14 @@ Contributor access to modify the source requires a separate written agreement si
 
 Third-party components, services, data, and marks remain subject to their own terms and licenses. No ownership claim is made over third-party material.
 
+
+
+## Current implementation status
+
+The initial Central Intelligence source modules have been imported under `src/`. This is a source transfer, not a verified standalone release. The Worker entry point still imports three application-level modules from the private TradingDashboard repository: `scripts/market-data.js`, `public/js/market-history.js`, and `scripts/issuer-intelligence.mjs`. They are intentionally not copied here. The Worker therefore requires an adapter/extraction step before it can run independently from this repository. No production Wrangler configuration, account identifiers, or database IDs are included. The imported source currently has no accompanying automated test suite in this repository.
+
+See [implementation status and private dependencies](docs/IMPLEMENTATION-STATUS.md) before attempting to run or deploy it.
+
 ## Disclaimer
 
 Central Intelligence is a software and research decision-support system. Its outputs may be incomplete, delayed, or incorrect and are not investment advice. Human review and independent risk controls remain necessary.
