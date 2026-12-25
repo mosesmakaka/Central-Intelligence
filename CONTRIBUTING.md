@@ -1,43 +1,41 @@
-# Contributing
+# Contributing to Central Intelligence
 
-Thank you for considering a contribution to Central Intelligence. This repository is a public collaboration surface; contributions are reviewed before acceptance and are not automatically incorporated into the private TradingDashboard application.
+Thank you for your interest in contributing.
 
-## Before starting
+This repository is public to support collaboration, but the Central Intelligence implementation is proprietary. **A public GitHub repository does not grant permission to copy, modify, redistribute, or commercially use its source.**
 
-- Read the project [charter](docs/CHARTER.md), [architecture](docs/ARCHITECTURE.md), and [integration boundary](docs/INTEGRATION-BOUNDARY.md).
-- Search existing issues and pull requests before opening a duplicate.
-- For substantial changes, open an issue first and agree on the problem and intended approach.
-- Do not submit secrets, private data, copied proprietary code, or material whose publication rights are unclear.
+## Required permission before source changes
 
-## Development workflow
+Before modifying, adapting, or reusing proprietary source code, a contributor must:
 
-1. Fork the repository and create a focused branch from `main`.
-2. Keep changes small enough to review independently.
-3. Add tests for changed behavior and update relevant documentation.
-4. Run the available checks locally; include the exact commands and outcomes in your pull request.
-5. Submit a pull request against `main`.
+1. Contact the maintainer and describe the intended contribution.
+2. Review the `LICENSE` and `CONTRIBUTOR-AGREEMENT-TEMPLATE.md`.
+3. Agree the exact permitted scope in a separate written agreement.
+4. Have that agreement signed and stamped by the maintainer before beginning work on proprietary source.
 
-## Pull request expectations
+The template is not itself an executed agreement and does not grant permission. Do not rely on a GitHub issue, pull request, repository visibility, or informal chat as a substitute for the required written permission.
 
-A pull request should explain:
+## Workflow
 
-- The problem being solved and the intended user or system benefit.
-- The proposed design and important alternatives considered.
-- Public interfaces, schemas, or behavior that change.
-- Security, privacy, reliability, and operational implications.
-- Tests performed, known gaps, and migration considerations.
-
-Avoid combining unrelated changes. Do not claim a feature is implemented when it is only proposed or documented.
+1. Open an issue describing the problem or proposed improvement.
+2. Wait for maintainer approval and confirmation that the required permission is in place.
+3. Work in a focused branch or fork within the agreed scope.
+4. Add or update tests and documentation.
+5. Submit a pull request with the rationale, design, security implications, test commands, and results.
+6. Wait for review and explicit acceptance.
 
 ## Engineering expectations
 
-- Prefer explicit types and versioned contracts at system boundaries.
-- Make data provenance, freshness, and uncertainty visible.
-- Handle missing, malformed, stale, and contradictory inputs.
-- Keep agent responsibilities narrow and permissions minimal.
-- Do not add a dependency without explaining why it is needed.
-- Never put credentials or sensitive values in source, tests, fixtures, logs, screenshots, or examples.
+- Keep changes focused, readable, and maintainable.
+- Preserve source provenance and third-party notices.
+- Never commit credentials, private keys, tokens, populated environment files, private user data, investor data, or production database identifiers.
+- Use synthetic fixtures and placeholder credentials in tests and examples.
+- Explain new dependencies and operational costs.
+- Make data provenance, freshness, uncertainty, and failure states explicit.
+- Do not claim a feature is production-ready without reproducible verification.
 
-## Review and integration
+## Ownership and acceptance
 
-Maintainers may request changes, defer a proposal, or close it if it conflicts with project scope or safety requirements. Acceptance into this repository does not authorize deployment or direct integration into the private TradingDashboard project. That integration is a separate maintainer-controlled decision.
+A contributor agreement must define the permitted use of contributions and the rights retained by each party. Unless a separate signed agreement expressly says otherwise, a contribution does not transfer ownership of the contributor's original work to the maintainer.
+
+Acceptance of a pull request does not automatically authorize deployment, production use, or integration into the private TradingDashboard application. Those decisions remain separate and require maintainer approval.
