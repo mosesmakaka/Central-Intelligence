@@ -1,71 +1,66 @@
-# TradingDashboard Central Intelligence
+# Central Intelligence
 
-**Status:** Foundational scaffold — architecture and implementation contracts are under active definition.
+**Status:** Initial implementation imported for controlled collaboration. The code is not yet certified for independent production deployment.
 
-Central Intelligence is the decision-support and coordination layer for the TradingDashboard ecosystem. Its purpose is to turn market, portfolio, system, and agent-produced information into traceable, explainable outputs that help people understand what is happening, why it may matter, and what deserves attention next.
+Central Intelligence is the research, analysis, and coordination service developed for the TradingDashboard ecosystem. It collects permitted market and company information, normalizes evidence, coordinates specialist analysis, and exposes structured intelligence through a Cloudflare Worker.
 
-This repository is the **public collaboration space** for the Central Intelligence layer. It is separate from the private TradingDashboard application repository. Contributors can propose and develop reusable components here; nothing in this repository automatically changes or deploys the private application.
+This repository is the public collaboration surface for the Central Intelligence codebase. It is separate from the private TradingDashboard application repository. Public changes do not automatically enter the private application or deploy to production.
 
-## Project goals
+## Repository layout
 
-- Establish a clear, modular architecture for intelligence services and agent coordination.
-- Make analytical outputs explainable, attributable to evidence, and appropriately uncertainty-aware.
-- Define stable contracts between Central Intelligence and consuming applications.
-- Support independent testing, review, and contribution by external developers.
-- Keep the system maintainable, secure, observable, and economical to operate.
+- `src/` — Central Intelligence Worker and supporting modules.
+- `src/schema.sql` — D1 database schema.
+- `docs/` — project charter, architecture, agent model, integration boundary, roadmap, and decision records.
+- `CONTRIBUTING.md` — contribution workflow.
+- `CONTRIBUTOR-AGREEMENT-TEMPLATE.md` — agreement template; it must be completed and signed before a contributor is granted permission to modify or reuse proprietary source.
+- `LICENSE` — proprietary rights notice.
 
-## What belongs here
+## Implementation modules
 
-- Architecture documents and technical decision records.
-- Agent role definitions, boundaries, and collaboration protocols.
-- Public schemas, API contracts, event formats, and integration examples.
-- Reusable, non-sensitive intelligence components and tests.
-- Contributor documentation, issue discussions, and implementation proposals.
+| Module | Responsibility |
+|---|---|
+| `worker.mjs` | HTTP API entry point, routing, authentication checks, and service orchestration |
+| `collector.mjs` | Scheduled collection and refresh workflow |
+| `analysis.mjs` | Market and issuer analysis |
+| `research.mjs` | Research synthesis and evidence handling |
+| `team.mjs` | Specialist model coordination |
+| `desk.mjs` | Research desk and follow-up logic |
+| `feed.mjs` | Intelligence feed construction |
+| `events.mjs` | Event classification |
+| `indicators.mjs` | Market indicators and derived measurements |
+| `questions.mjs` | Research question handling |
+| `sources.mjs` | Source registry and source classification |
+| `lab.mjs` | Experimental research workflows |
+| `schema.sql` | D1 persistence schema |
 
-## What does not belong here
+The implementation is an initial source import, not a claim that every feature has been independently tested or is ready for production.
 
-- Private TradingDashboard application source code unless explicitly approved for publication.
-- Production credentials, API keys, tokens, private certificates, or environment files.
-- Investor, customer, or personal data; private portfolio records; account identifiers.
-- Proprietary infrastructure details or private operational data.
-- Any material copied from another repository without confirming its publication rights.
+## Development notes
 
-## Working principles
+- Runtime target: Cloudflare Workers with D1 and Workers AI bindings.
+- The deployment configuration is intentionally not included. Create and review environment-specific configuration separately; never commit account IDs, database identifiers, tokens, secrets, or populated environment files.
+- Required runtime bindings and secrets must be documented and configured in the deployment environment, not hard-coded.
+- Apply `src/schema.sql` to a development D1 database before exercising persistence paths.
+- Add tests and a reproducible local verification workflow before treating the service as release-ready.
 
-1. **Evidence before conclusions.** Every material output should identify its inputs, timestamp, and limitations.
-2. **Human accountability.** Intelligence can inform decisions; it must not imply certainty or silently take consequential actions.
-3. **Separation of concerns.** Data collection, analysis, orchestration, presentation, and execution are distinct responsibilities.
-4. **Fail safely.** Missing, stale, contradictory, or low-quality data must be visible—not silently treated as valid.
-5. **Least privilege.** Agents and services receive only the access required for their defined task.
-6. **Reviewable change.** Work is proposed through pull requests and tested before acceptance.
-7. **Sustainable engineering.** Prefer simple, observable, cost-conscious solutions over unnecessary complexity.
+## Collaboration and integration
 
-## Repository map
-
-- `docs/CHARTER.md` — mission, scope, and boundaries.
-- `docs/ARCHITECTURE.md` — initial logical architecture.
-- `docs/AGENT-MODEL.md` — agent responsibilities and coordination principles.
-- `docs/INTEGRATION-BOUNDARY.md` — safe integration with the private TradingDashboard application.
-- `docs/ROADMAP.md` — staged delivery plan.
-- `CONTRIBUTING.md` — contribution workflow and quality bar.
-- `SECURITY.md` — vulnerability reporting and sensitive-data rules.
-
-These documents establish a starting point, not a claim that all components already exist. Implementation status must be demonstrated by code, tests, and reviewed changes.
-
-## Contribution workflow
-
-1. Open an issue to discuss a substantial change or new component.
-2. Work in a focused branch.
-3. Add or update tests and documentation.
-4. Submit a pull request describing the problem, design, risks, and verification.
+1. Read the project charter, architecture, agent model, and integration boundary.
+2. Complete and sign a separate contributor permission agreement with the maintainer before modifying or reusing proprietary source.
+3. Discuss substantial work in an issue before implementation.
+4. Submit focused pull requests with tests, risks, and verification evidence.
 5. Wait for maintainer review and explicit approval.
 
-Approved work may later be adapted or integrated into the private TradingDashboard repository through a separate, controlled process. A merge here is not approval to deploy to production.
+A pull request merge does not authorize deployment or direct integration into the private TradingDashboard application. Integration remains a separate maintainer-controlled process.
 
-## License
+## License and rights
 
-No open-source license has been selected yet. Until a license is added, normal copyright applies and reuse beyond what applicable law permits is not granted. Please do not assume this repository is MIT, Apache-2.0, or otherwise permissively licensed.
+This repository is proprietary. The `LICENSE` file states the applicable rights and restrictions for material owned by Moses Makaka. No open-source license is granted. Public visibility does not grant permission to copy, modify, redistribute, sublicense, or commercially exploit the proprietary source.
+
+Contributor access to modify the source requires a separate written agreement signed and stamped by the maintainer. The agreement must define the contributor's permitted scope. Do not begin work on proprietary source until that agreement is in place.
+
+Third-party components, services, data, and marks remain subject to their own terms and licenses. No ownership claim is made over third-party material.
 
 ## Disclaimer
 
-This project is software infrastructure and decision-support research. It is not investment advice, does not guarantee outcomes, and must not present model-generated analysis as certainty. Any future trading or execution integration requires separate risk controls, authorization, and explicit approval.
+Central Intelligence is a software and research decision-support system. Its outputs may be incomplete, delayed, or incorrect and are not investment advice. Human review and independent risk controls remain necessary.
