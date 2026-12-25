@@ -20,6 +20,10 @@ This repository is public and intended for collaboration on Central Intelligence
 - Proprietary business logic or source code not explicitly cleared for publication.
 - Production hostnames, internal network maps, private infrastructure configuration, and operational logs where disclosure would create risk.
 
+## Approved source import
+
+The maintainer has explicitly approved importing the existing Central Intelligence implementation from the private TradingDashboard repository into this public collaboration repository under the proprietary notice in `LICENSE`. This approval applies to the imported Central Intelligence source only. It does not authorize publication of the wider TradingDashboard application, private application-level dependencies, production configuration, credentials, investor data, or third-party assets whose redistribution rights have not been checked.
+
 ## Integration model
 
 1. Define a public, versioned contract in this repository.
